@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santhosh M — ECE Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e0f;
+    --bg2: #111618;
+    --bg3: #161c1e;
+    --accent: #00e5a0;
+    --accent2: #00b8ff;
+    --accent3: #ff6b35;
+    --text: #e8ede0;
+    --muted: #6b7c76;
+    --border: rgba(0,229,160,0.15);
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Grid noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(10,14,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-inner {
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(52px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -3px;
+    color: var(--text);
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name span { color: var(--accent); }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 16px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-bio {
+    max-width: 520px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 28px;
+    border-left: 2px solid var(--accent);
+    padding-left: 20px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-links {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
+  }
+
+  .btn-primary:hover { background: #00ffb3; transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-outline:hover { background: rgba(0,229,160,0.08); transform: translateY(-2px); }
+
+  /* Floating terminal decoration */
+  .hero-terminal {
+    position: absolute;
+    right: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 320px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    animation: fadeUp 0.8s 0.5s ease both;
+    display: none;
+  }
+
+  @media (min-width: 1100px) { .hero-terminal { display: block; } }
+
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #ff5f57; }
+  .dot-y { background: #febc2e; }
+  .dot-g { background: #28c840; }
+
+  .terminal-body {
+    padding: 20px;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+
+  .t-green { color: var(--accent); }
+  .t-blue { color: var(--accent2); }
+  .t-orange { color: var(--accent3); }
+  .t-dim { color: var(--muted); }
+
+  /* SECTION BASE */
+  section {
+    padding: 100px 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(32px, 5vw, 52px);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 60px;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 48px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--bg2); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.2s;
+    transform-origin: bottom;
+  }
+
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .skill-card:hover::before { transform: scaleY(1); }
+
+  .skill-card-title {
+    font-family: var(--display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(0,229,160,0.07);
+    border: 1px solid rgba(0,229,160,0.2);
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .project-card:hover {
+    border-color: rgba(0,229,160,0.5);
+    transform: translateY(-4px);
+  }
+
+  .project-number {
+    font-size: 48px;
+    font-weight: 800;
+    color: rgba(0,229,160,0.06);
+    font-family: var(--display);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .project-title {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--text);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .stack-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid rgba(0,184,255,0.3);
+    color: var(--accent2);
+    background: rgba(0,184,255,0.05);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--bg2); }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-width: 700px;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 32px;
+    padding-bottom: 40px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 140px;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border);
+    transform: translateX(16px);
+  }
+
+  .timeline-item:last-child::before { display: none; }
+
+  .timeline-date {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 1px;
+    padding-top: 2px;
+    text-align: right;
+  }
+
+  .timeline-content {
+    padding-left: 40px;
+    position: relative;
+  }
+
+  .timeline-content::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0,229,160,0.15);
+  }
+
+  .timeline-role {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+
+  .timeline-org {
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+  }
+
+  .timeline-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .timeline-desc li {
+    list-style: none;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .timeline-desc li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--bg); }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+
+  .achievement-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 24px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    transition: border-color 0.2s;
+  }
+
+  .achievement-card:hover { border-color: rgba(255,107,53,0.4); }
+
+  .ach-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .ach-year {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--accent3);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .ach-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .ach-detail {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  #education { background: var(--bg2); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .edu-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .edu-card::after {
+    content: attr(data-year);
+    position: absolute;
+    bottom: -10px;
+    right: 16px;
+    font-family: var(--display);
+    font-size: 64px;
+    font-weight: 800;
+    color: rgba(0,229,160,0.04);
+    line-height: 1;
+  }
+
+  .edu-degree {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .edu-school {
+    font-size: 12px;
+    color: var(--accent2);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  .edu-score {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--bg); }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 900px;
+  }
+
+  @media (max-width: 700px) { .contact-inner { grid-template-columns: 1fr; gap: 40px; } }
+
+  .contact-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    padding: 14px 18px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  .contact-link-icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,229,160,0.08);
+    color: var(--accent);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .contact-link-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .contact-link-value {
+    font-size: 12px;
+    color: var(--text);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 28px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    margin-left: 2px;
+    vertical-align: middle;
+    animation: blink 1s infinite;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    section { padding: 72px 24px; }
+    .section-divider { margin: 0 24px; }
+    #hero { padding: 100px 24px 60px; }
+    footer { padding: 24px; flex-direction: column; gap: 8px; text-align: center; }
+    .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .timeline-item::before { display: none; }
+    .timeline-date { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SM</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for Internships</div>
+    <h1 class="hero-name">Santhosh<br><span>M.</span></h1>
+    <p class="hero-title">ECE Student · Embedded Systems · IoT · Robotics</p>
+    <p class="hero-bio">
+      2nd year B.Tech Electronics & Communication Engineering student at SASTRA Deemed University.
+      Passionate about building real hardware — from RC cars to microwave simulations.
+      Seeking internships in Embedded Systems, IoT, and Robotics.
+    </p>
+    <div class="hero-links">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="https://github.com/santhosh-mohankumar" target="_blank" class="btn btn-outline">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/santhosh-mohankumar-08a245364" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+
+  <!-- Terminal decoration -->
+  <div class="hero-terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-green">santhosh@sastra</span><span class="t-dim">:~$ </span><span>whoami</span></div>
+      <div class="t-dim">ECE Engineer in the making</div>
+      <br>
+      <div><span class="t-green">santhosh@sastra</span><span class="t-dim">:~$ </span><span>cat skills.txt</span></div>
+      <div><span class="t-orange">Hardware:</span> Arduino, ESP, STM32, RPi</div>
+      <div><span class="t-orange">Code:</span> C, C++, Python, HTML</div>
+      <div><span class="t-orange">Tools:</span> MATLAB, Multisim, Linux</div>
+      <br>
+      <div><span class="t-green">santhosh@sastra</span><span class="t-dim">:~$ </span><span>echo $STATUS</span></div>
+      <div class="t-blue">Open to opportunities ✓</div>
+      <br>
+      <div><span class="t-green">santhosh@sastra</span><span class="t-dim">:~$ </span><span class="cursor"></span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I work with</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">C</span>
+        <span class="tag">C++</span>
+        <span class="tag">Python</span>
+        <span class="tag">HTML</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Hardware</div>
+      <div class="skill-tags">
+        <span class="tag">Arduino</span>
+        <span class="tag">ESP</span>
+        <span class="tag">STM32</span>
+        <span class="tag">Raspberry Pi</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Tools & Software</div>
+      <div class="skill-tags">
+        <span class="tag">MATLAB</span>
+        <span class="tag">Multisim</span>
+        <span class="tag">Linux</span>
+        <span class="tag">MS-Office</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-title">Design & Others</div>
+      <div class="skill-tags">
+        <span class="tag">Adobe Photoshop</span>
+        <span class="tag">Canva</span>
+        <span class="tag">Typewriting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Things I've built</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-number">01</div>
+      <div class="project-title">Microwave Oven Simulation</div>
+      <p class="project-desc">
+        Simulated an embedded control system for a home appliance using the PIC16F877A microcontroller.
+        Implemented timer, temperature, and relay control logic in Embedded C with peripheral interfacing
+        for keypad, LCD, buzzer, and relay.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">PIC16F877A</span>
+        <span class="stack-tag">MPLAB</span>
+        <span class="stack-tag">Embedded C</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">02</div>
+      <div class="project-title">Breadboard RC Car</div>
+      <p class="project-desc">
+        Designed and built a breadboard-based RC car bot with an ultrasonic sensor for obstacle avoidance.
+        Demonstrates how simple components can be combined to create intelligent autonomous behavior.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">Arduino</span>
+        <span class="stack-tag">Ultrasonic Sensor</span>
+        <span class="stack-tag">C++</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-number">03</div>
+      <div class="project-title">Line Following Car</div>
+      <p class="project-desc">
+        Designed a line-following car that detects and follows a predefined path using IR sensors.
+        Demonstrates embedded systems, sensor interfacing, and real-time motor control in action.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">IR Sensors</span>
+        <span class="stack-tag">Motor Control</span>
+        <span class="stack-tag">Embedded C</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Where I've worked</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Dec 2025<br>— Jan 2026</div>
+      <div class="timeline-content">
+        <div class="timeline-role">Embedded Systems Intern</div>
+        <div class="timeline-org">EMERTXE</div>
+        <ul class="timeline-desc">
+          <li>Gained foundational programming skills in C and Micro-Controllers</li>
+          <li>Built SDLC-based projects in Embedded Systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Recognition & Certifications</div>
+  <h2 class="section-title">Achievements</h2>
+  <div class="achievements-grid">
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">🤖</div>
+      <div>
+        <div class="ach-year">2026</div>
+        <div class="ach-title">Certificate of Appreciation</div>
+        <div class="ach-detail">Student Co-ordinator — BRO-BOT Workshop</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">♟️</div>
+      <div>
+        <div class="ach-year">2025–2026</div>
+        <div class="ach-title">Chess — Intramural Winner</div>
+        <div class="ach-detail">Intramural Tournament Certificate</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">⚙️</div>
+      <div>
+        <div class="ach-year">2026</div>
+        <div class="ach-title">Robotics Cluster Member</div>
+        <div class="ach-detail">Certificate of Achievement — THETA 26</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">⚡</div>
+      <div>
+        <div class="ach-year">2026</div>
+        <div class="ach-title">Electronica Cluster Member</div>
+        <div class="ach-detail">Certificate of Achievement — THETA 26</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">🐝</div>
+      <div>
+        <div class="ach-year">2025</div>
+        <div class="ach-title">Certificate of Recognition</div>
+        <div class="ach-detail">Student Resource Person — Swarm Robotics Workshop</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">🏅</div>
+      <div>
+        <div class="ach-year">2018–2019</div>
+        <div class="ach-title">Diploma — Software, Hardware & Multimedia</div>
+        <div class="ach-detail">South Zone Bharat Sevak Samaj — DISTINCTION</div>
+      </div>
+    </div>
+
+    <div class="achievement-card reveal">
+      <div class="ach-icon">⌨️</div>
+      <div>
+        <div class="ach-year">2022–2023</div>
+        <div class="ach-title">Typewriting English — Junior Grade</div>
+        <div class="ach-detail">Govt of Tamil Nadu Dept. of Technical Education — DISTINCTION</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic background</div>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-grid">
+    <div class="edu-card reveal" data-year="2028">
+      <div class="edu-degree">B.Tech — Electronics & Communication Engineering</div>
+      <div class="edu-school">SASTRA Deemed to be University</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="edu-score">CGPA 7.1143</span>
+        <span class="edu-score">2024 – 2028</span>
+      </div>
+    </div>
+    <div class="edu-card reveal" data-year="2024">
+      <div class="edu-degree">Class 12 — Tamil Nadu State Board</div>
+      <div class="edu-school">Sri Matha Matric Higher Secondary School</div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <span class="edu-score">85.67%</span>
+        <span class="edu-score">2023 – 2024</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's connect</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-inner">
+    <div>
+      <p class="contact-text">
+        I'm actively looking for internship opportunities in Embedded Systems, IoT, and Robotics.
+        If you have a project, position, or just want to talk hardware — drop me a message.
+      </p>
+      <a href="mailto:228004075@sastra.ac.in" class="btn btn-primary">Send an email</a>
+    </div>
+    <div class="contact-links">
+      <a href="tel:+918148082280" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        <div>
+          <span class="contact-link-label">Phone</span>
+          <span class="contact-link-value">+91 81480 82280</span>
+        </div>
+      </a>
+      <a href="mailto:228004075@sastra.ac.in" class="contact-link">
+        <div class="contact-link-icon">✉️</div>
+        <div>
+          <span class="contact-link-label">Email</span>
+          <span class="contact-link-value">228004075@sastra.ac.in</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/santhosh-mohankumar-08a245364" target="_blank" class="contact-link">
+        <div class="contact-link-icon">in</div>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          <span class="contact-link-value">santhosh-mohankumar</span>
+        </div>
+      </a>
+      <a href="https://github.com/santhosh-mohankumar" target="_blank" class="contact-link">
+        <div class="contact-link-icon">&lt;/&gt;</div>
+        <div>
+          <span class="contact-link-label">GitHub</span>
+          <span class="contact-link-value">santhosh-mohankumar</span>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default">
+        <div class="contact-link-icon">📍</div>
+        <div>
+          <span class="contact-link-label">Location</span>
+          <span class="contact-link-value">Kumbakonam, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Santhosh M.</span>
+  <span>ECE · SASTRA Deemed University · Kumbakonam</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
